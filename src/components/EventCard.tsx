@@ -1,0 +1,83 @@
+"use client";
+
+import type { ChicosEvent } from "@/lib/events";
+import { eventDescription, eventTitle, getSiteConfig } from "@/lib/events";
+import { useLanguage } from "./LanguageContext";
+import styles from "./EventCard.module.css";
+
+export function EventCard({ event }: { event: ChicosEvent }) {
+  const { locale } = useLanguage();
+  const site = getSiteConfig();
+  const imageSrc = event.image || "/events/placeholder.svg";
+  const externalUrl = event.go4eventsUrl?.trim();
+  const bookingUrl = event.bookingUrl?.trim();
+
+  const title = eventTitle(event, locale);
+  const desc = eventDescription(event, locale);
+  const dateLine = event.dateEnd && event.dateEnd !== event.dateStart
+    ? `${event.dateStart} – ${event.dateEnd}`
+    : event.dateStart;
+  const timeLine =
+    event.timeStart && event.timeEnd
+      ? `${event.timeStart}–${event.timeEnd}`
+      : event.timeStart || event.timeEnd;
+
+  const infoClass = `${styles.infoBlock} ${externalUrl ? styles.clickable : ""}`;
+  const InfoWrap = externalUrl ? "a" : "div";
+  const infoProps = externalUrl
+    ? { href: externalUrl, target: "_blank", rel: "noopener noreferrer" }
+  : {};
+
+  return (
+    <article className={styles.card}>
+      <div className={styles.imageHalf}>
+        {externalUrl ? (
+          <a
+            href={externalUrl}
+            className={styles.imageLink}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={imageSrc} alt={title} className={styles.image} />
+          </a>
+        ) : (
+          /* eslint-disable-next-line @next/next/no-img-element */
+          <img src={imageSrc} alt={title} className={styles.image} />
+        )}
+      </div>
+
+      <InfoWrap {...infoProps} className={infoClass}>
+        <h2 className={styles.eventTitle}>{title}</h2>
+        <div className={styles.metaGrid}>
+          <div className={styles.metaCol}>
+            {dateLine ? <p className={styles.metaLine}>📅 {dateLine}</p> : null}
+            {timeLine ? <p className={styles.metaLine}>⏰ {timeLine}</p> : null}
+            {event.address || event.city ? (
+              <p className={styles.metaLine}>
+                📍 {event.address || event.city}
+              </p>
+            ) : null}
+            {event.price ? (
+              <p className={styles.metaLine}>💶 {event.price}</p>
+            ) : null}
+          </div>
+          {desc ? <p className={styles.desc}>{desc}</p> : null}
+        </div>
+      </InfoWrap>
+
+      {bookingUrl ? (
+        <a
+          href={bookingUrl}
+          className={styles.bookBtn}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          {site.bookTicket[locale]}
+        </a>
+      ) : (
+        <p className={styles.noBook}>{locale === "de" ? "Kein Buchungslink" : "No booking link"}</p>
+      )}
+    </article>
+  );
+}

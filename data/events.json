@@ -1,0 +1,20 @@
+[
+  {
+    "id": "demo-painting",
+    "title": "Painting & Meetup",
+    "titleDe": "Malen & Meetup",
+    "city": "Vienna",
+    "address": "Mi Barrio 1091, Vienna",
+    "dateStart": "SATURDAY, 19.12.2026",
+    "dateEnd": "SATURDAY, 19.12.2026",
+    "timeStart": "20:30",
+    "timeEnd": "01:30",
+    "sortDate": "2026-12-19",
+    "image": "/events/placeholder.svg",
+    "price": "€10",
+    "descriptionShort": "Join us for a painting event — meet new people, have a drink and enjoy the atmosphere.",
+    "descriptionDe": "Komm zum Mal-Event — lerne neue Leute kennen, genieße einen Drink und die Atmosphäre.",
+    "go4eventsUrl": "",
+    "bookingUrl": "https://example.com/book"
+  }
+]

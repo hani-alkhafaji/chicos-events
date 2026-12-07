@@ -1,0 +1,17 @@
+{
+  "brandName": "Chicos Events",
+  "intro": {
+    "en": "We are Chicos Events Group in Vienna. We organize different events. Our goal is to bring people in Vienna together and build social activities such as meetups, dance nights, and creative workshops.",
+    "de": "Wir sind die Chicos Events Gruppe in Wien. Wir organisieren verschiedene Events. Unser Ziel ist es, Menschen in Wien zusammenzubringen und soziale Aktivitäten wie Meetups, Tanzabende und kreative Workshops zu schaffen."
+  },
+  "bookTicket": {
+    "en": "Book ticket now",
+    "de": "Ticket jetzt buchen"
+  },
+  "menu": {
+    "en": { "events": "All events", "contact": "Contact" },
+    "de": { "events": "Alle Events", "contact": "Kontakt" }
+  },
+  "contactEmail": "hello@chicosevents.at",
+  "contactInstagram": ""
+}
