@@ -13,24 +13,59 @@ function pickField(raw: Record<string, unknown>, matchers: string[]): string {
   return "";
 }
 
-function normalizeEvent(raw: Record<string, unknown>): ChicosEvent | null {
-  const go4eventsUrl = pickField(raw, [
+/** Finds Go4Events link even if the column header is not exact */
+function findGo4EventsUrl(raw: Record<string, unknown>): string {
+  const fromHeader = pickField(raw, [
     "go4eventsurl",
     "go4eventurl",
     "go4events",
     "go4event",
+    "eventurl",
+    "eventlink",
+    "linkgo4",
+    "goforevent",
   ]);
+  if (fromHeader && extractGo4EventId(fromHeader)) return fromHeader;
+
+  for (const value of Object.values(raw)) {
+    const s = String(value ?? "").trim();
+    if (extractGo4EventId(s)) return s;
+  }
+  return "";
+}
+
+/** Booking link: header or any https URL that is not the Go4 event page */
+function findBookingUrl(raw: Record<string, unknown>, go4Url: string): string {
+  const fromHeader = pickField(raw, [
+    "bookingurl",
+    "bookticket",
+    "ticketurl",
+    "booknow",
+    "tickets",
+    "ticketlink",
+  ]);
+  if (fromHeader && /^https?:\/\//i.test(fromHeader)) return fromHeader;
+
+  for (const value of Object.values(raw)) {
+    const s = String(value ?? "").trim();
+    if (!/^https?:\/\//i.test(s)) continue;
+    if (extractGo4EventId(s)) continue;
+    if (go4Url && s === go4Url) continue;
+    return s;
+  }
+  return "";
+}
+
+function normalizeEvent(raw: Record<string, unknown>): ChicosEvent | null {
+  const go4eventsUrl = findGo4EventsUrl(raw);
+  const bookingUrl = findBookingUrl(raw, go4eventsUrl);
+
+  if (!go4eventsUrl) return null;
 
   let id = String(raw.id ?? "").trim();
-  if (!id && go4eventsUrl) {
-    id = extractGo4EventId(go4eventsUrl) || "";
-  }
+  if (!id) id = extractGo4EventId(go4eventsUrl) || "";
 
   const title = String(raw.title ?? "").trim();
-  if (!go4eventsUrl && !title && !id) return null;
-  if (go4eventsUrl && !id) {
-    id = extractGo4EventId(go4eventsUrl) || "go4-event";
-  }
 
   let image = pickField(raw, ["image", "imageurl"]) || String(raw.image ?? "").trim();
   if (image) {
@@ -43,7 +78,7 @@ function normalizeEvent(raw: Record<string, unknown>): ChicosEvent | null {
   return {
     id: id || "event",
     title,
-    titleDe: pickField(raw, ["titlede", "titlde"]) || String(raw.titleDe ?? "").trim(),
+    titleDe: pickField(raw, ["titlede"]) || String(raw.titleDe ?? "").trim(),
     city: pickField(raw, ["city"]) || String(raw.city ?? "").trim(),
     address: String(raw.address ?? "").trim(),
     dateStart: String(raw.dateStart ?? "").trim(),
@@ -59,9 +94,7 @@ function normalizeEvent(raw: Record<string, unknown>): ChicosEvent | null {
     descriptionDe:
       pickField(raw, ["descriptionde", "descde"]) ||
       String(raw.descriptionDe ?? "").trim(),
-    bookingUrl:
-      pickField(raw, ["bookingurl", "bookticket", "ticketurl", "booknow"]) ||
-      String(raw.bookingUrl ?? "").trim(),
+    bookingUrl,
     go4eventsUrl,
   };
 }
@@ -75,7 +108,8 @@ async function enrichFromGo4(ev: ChicosEvent): Promise<ChicosEvent> {
       ...ev,
       title: ev.title || "Event on Go4Events",
       descriptionShort:
-        ev.descriptionShort || "Tap for full details on Go4Events.",
+        ev.descriptionShort ||
+        "Could not load details from Go4Events. Check the link in the sheet.",
       sortDate: ev.sortDate || "9999-12-31",
       id: ev.id || extractGo4EventId(ev.go4eventsUrl) || "go4-event",
     };
@@ -100,6 +134,13 @@ async function enrichFromGo4(ev: ChicosEvent): Promise<ChicosEvent> {
   };
 }
 
+function sheetRowsFromJson(data: Record<string, unknown>): Record<string, unknown>[] | null {
+  if (!data.ok) return null;
+  if (Array.isArray(data.events)) return data.events as Record<string, unknown>[];
+  if (Array.isArray(data.festivals)) return data.festivals as Record<string, unknown>[];
+  return null;
+}
+
 export async function fetchPublishedEvents(): Promise<ChicosEvent[]> {
   const gasUrl = process.env.GAS_WEB_APP_URL?.trim();
   if (gasUrl) {
@@ -108,16 +149,17 @@ export async function fetchPublishedEvents(): Promise<ChicosEvent[]> {
       url.searchParams.set("action", "events");
       const res = await fetch(url.toString(), { next: { revalidate: 60 } });
       if (res.ok) {
-        const data = await res.json();
-        if (data.ok && Array.isArray(data.events)) {
-          const base = data.events
-            .map((row: Record<string, unknown>) => normalizeEvent(row))
-            .filter(
-              (e: ChicosEvent | null): e is ChicosEvent =>
-                e !== null && (!!e.go4eventsUrl || !!e.title)
-            );
-          const enriched = await Promise.all(base.map(enrichFromGo4));
-          return sortEvents(enriched);
+        const data = (await res.json()) as Record<string, unknown>;
+        const rows = sheetRowsFromJson(data);
+        if (rows) {
+          const base = rows
+            .map((row) => normalizeEvent(row))
+            .filter((e): e is ChicosEvent => e !== null && !!e.go4eventsUrl);
+          if (base.length > 0) {
+            const enriched = await Promise.all(base.map(enrichFromGo4));
+            return sortEvents(enriched);
+          }
+          return [];
         }
       }
     } catch {

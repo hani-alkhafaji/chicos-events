@@ -17,10 +17,14 @@ function fieldString(fields: Record<string, FirestoreValue>, key: string): strin
   return "";
 }
 
+/** Supports go4events.now links and the app path eventDetalis */
 export function extractGo4EventId(url: string): string | null {
   const trimmed = url.trim();
-  const match = trimmed.match(/eventDetalis\/([^/?#]+)/i);
-  return match ? match[1] : null;
+  let match = trimmed.match(/eventDetalis\/([^/?#]+)/i);
+  if (match) return match[1];
+  match = trimmed.match(/eventDetails\/([^/?#]+)/i);
+  if (match) return match[1];
+  return null;
 }
 
 export type Go4EventData = {

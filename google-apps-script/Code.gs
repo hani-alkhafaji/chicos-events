@@ -1,13 +1,21 @@
 /**
- * Chicos Events — Google Sheets
+ * Chicos Events — Google Sheets (نفس فكرة موقع الفيستيفالات + Go4Events)
  *
- * 1. Create a sheet with tab: Published Events
- * 2. Open Extensions → Apps Script, paste this file, save
- * 3. Deploy → New deployment → Web app → Execute as: Me → Who has access: Anyone
- * 4. Copy URL ending in /exec → Vercel env GAS_WEB_APP_URL
+ * تبويب واحد (أحد الاسمين):
+ *   Published Events   أو   Published Festivals
+ *
+ * الصف 1 — يكفي عمودان (بالإنجليزي):
+ *   go4eventsUrl  |  bookingUrl
+ *
+ * • go4eventsUrl = رابط الحدث من Go4Events (فيه eventDetalis/...)
+ * • bookingUrl   = رابط الزر الأخضر للتذاكر
+ * باقي الحقول (title, image, …) اختياري — يُجلب تلقائياً من Go4Events.
+ *
+ * Deploy → Web app → Execute as: Me → Anyone
+ * انسخ رابط /exec إلى Vercel: GAS_WEB_APP_URL
  */
 
-var PUBLISHED_SHEET = 'Published Events';
+var TAB_NAMES = ['Published Events', 'Published Festivals'];
 var SPREADSHEET_ID = '';
 
 function getSpreadsheet() {
@@ -21,14 +29,24 @@ function getSpreadsheet() {
   return ss;
 }
 
+function getPublishedSheet() {
+  var ss = getSpreadsheet();
+  for (var i = 0; i < TAB_NAMES.length; i++) {
+    var sheet = ss.getSheetByName(TAB_NAMES[i]);
+    if (sheet) return sheet;
+  }
+  throw new Error('Missing tab. Create: ' + TAB_NAMES.join(' or '));
+}
+
 function doGet(e) {
   var action = e && e.parameter ? e.parameter.action : '';
-  if (action === 'events') {
+  if (action === 'events' || action === 'festivals') {
     try {
-      var sheet = getSpreadsheet().getSheetByName(PUBLISHED_SHEET);
-      if (!sheet) throw new Error('Missing tab: ' + PUBLISHED_SHEET);
+      var sheet = getPublishedSheet();
       var values = sheet.getDataRange().getValues();
-      if (values.length < 2) return jsonOut({ ok: true, events: [] });
+      if (values.length < 2) {
+        return jsonOut({ ok: true, events: [], festivals: [] });
+      }
       var headers = values[0].map(function (h) { return String(h).trim(); });
       var events = [];
       for (var i = 1; i < values.length; i++) {
@@ -53,12 +71,12 @@ function doGet(e) {
         var db = String(b.sortDate || '9999-12-31');
         return da.localeCompare(db);
       });
-      return jsonOut({ ok: true, events: events });
+      return jsonOut({ ok: true, events: events, festivals: events });
     } catch (err) {
       return jsonOut({ ok: false, error: String(err) });
     }
   }
-  return ContentService.createTextOutput('Use GET ?action=events')
+  return ContentService.createTextOutput('Use GET ?action=events (or ?action=festivals)')
     .setMimeType(ContentService.MimeType.TEXT);
 }
 
