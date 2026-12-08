@@ -10,7 +10,7 @@
   /* التحريك: سالب = يسار/أعلى — موجب = يمين/أسفل */
   --hero-spark-offset-x: -8px;
   --hero-spark-offset-y: -6px;
-  --hero-cyclone-offset-x: -24px;
+  --hero-cyclone-offset-x: -28px;
   --hero-cyclone-offset-y: 8px;
 }
 
