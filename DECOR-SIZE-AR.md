@@ -26,7 +26,7 @@
 |---------|------|
 | أخضر أكثر لليسار | `--hero-spark-offset-x: -14px;` |
 | أخضر أكثر للأعلى | `--hero-spark-offset-y: -12px;` |
-| أزرق أكثر لليسار | `--hero-cyclone-offset-x: -16px;` |
+| أزرق أكثر لليسار | `--hero-cyclone-offset-x: -20px;` |
 | أزرق أكثر للأسفل | `--hero-cyclone-offset-y: 12px;` |
 
 بعد التعديل: احفظ → `git add` → `git commit` → `git push`.
