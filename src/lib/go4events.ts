@@ -49,26 +49,19 @@ function parseIsoDate(iso: string): Date | null {
   return d;
 }
 
-/** One line, like the app mockup: Saturday, 19.12.2026 */
+/** Same as Go4Events event details: en-GB DD/MM/YYYY */
 function formatDisplayDate(iso: string, locale: string): string {
   const d = parseIsoDate(iso);
   if (!d) return iso;
-  const weekday = new Intl.DateTimeFormat(locale, {
-    timeZone: EVENT_TIMEZONE,
-    weekday: "long",
-  }).format(d);
-  const parts = new Intl.DateTimeFormat(locale, {
+  return new Intl.DateTimeFormat(locale, {
     timeZone: EVENT_TIMEZONE,
     day: "2-digit",
     month: "2-digit",
     year: "numeric",
-  }).formatToParts(d);
-  const day = parts.find((p) => p.type === "day")?.value ?? "";
-  const month = parts.find((p) => p.type === "month")?.value ?? "";
-  const year = parts.find((p) => p.type === "year")?.value ?? "";
-  return `${weekday}, ${day}.${month}.${year}`;
+  }).format(d);
 }
 
+/** Same options as Go4Events formatTimeOnly (en-GB) */
 function formatTime(iso: string): string {
   const d = parseIsoDate(iso);
   if (!d) return "";
@@ -76,7 +69,6 @@ function formatTime(iso: string): string {
     timeZone: EVENT_TIMEZONE,
     hour: "2-digit",
     minute: "2-digit",
-    hour12: false,
   }).format(d);
 }
 

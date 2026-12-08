@@ -4,9 +4,14 @@
   margin: 0 auto;
   overflow: visible;
 
-  /* ← غيّر هذين الرقمين لتكبير/تصغير الإيموجيين في الأعلى */
+  /* الحجم */
   --hero-spark-size: 54px;
   --hero-cyclone-size: 58px;
+  /* التحريك: سالب = يسار/أعلى — موجب = يمين/أسفل */
+  --hero-spark-offset-x: -8px;
+  --hero-spark-offset-y: -6px;
+  --hero-cyclone-offset-x: -10px;
+  --hero-cyclone-offset-y: 8px;
 }
 
 .titleRow {
@@ -33,6 +38,7 @@
   flex-shrink: 0;
   margin-top: 0.15rem;
   margin-right: 0.1rem;
+  transform: translate(var(--hero-spark-offset-x), var(--hero-spark-offset-y));
 }
 
 .intro {
@@ -63,4 +69,5 @@
   height: var(--hero-cyclone-size);
   flex-shrink: 0;
   display: block;
+  transform: translate(var(--hero-cyclone-offset-x), var(--hero-cyclone-offset-y));
 }

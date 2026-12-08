@@ -28,7 +28,7 @@ export function EventCard({ event }: { event: ChicosEvent }) {
   const desc = eventDescription(event, locale);
   const dateLine =
     event.dateEnd && event.dateEnd !== event.dateStart
-      ? `${event.dateStart} – ${event.dateEnd}`
+      ? `${event.dateStart} - ${event.dateEnd}`
       : event.dateStart;
   const timeLine =
     event.timeStart && event.timeEnd

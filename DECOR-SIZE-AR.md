@@ -1,35 +1,36 @@
-# تكبير / تصغير إيموجي الأعلى (الأخضر والأزرق)
+# تكبير / تصغير / تحريك إيموجي الأعلى
 
-## الطريقة السهلة (في VS Code)
+افتح في VS Code: **`src/components/HeroSection.module.css`**
 
-1. افتح الملف: `src/components/HeroSection.module.css`
-2. في أعلى `.hero` غيّر الرقمين:
+## الحجم
 
-```css
---hero-spark-size: 54px;    /* الوردة الخضراء بجانب العنوان */
---hero-cyclone-size: 58px;  /* الملوي الأزرق تحت الوصف */
-```
-
-مثال أكبر قليلاً:
+داخل `.hero`:
 
 ```css
---hero-spark-size: 64px;
---hero-cyclone-size: 68px;
+--hero-spark-size: 54px;    /* الأخضر بجانب العنوان */
+--hero-cyclone-size: 58px;  /* الأزرق تحت الوصف */
 ```
 
-3. احفظ الملف ثم ارفع إلى GitHub:
+## التحريك (يمين / يسار / فوق / تحت)
 
-```powershell
-git add .
-git commit -m "Adjust hero emoji size"
-git push
+```css
+--hero-spark-offset-x: -8px;   /* أخضر: سالب = يسار، موجب = يمين */
+--hero-spark-offset-y: -6px;   /* أخضر: سالب = أعلى، موجب = أسفل */
+--hero-cyclone-offset-x: -10px;
+--hero-cyclone-offset-y: 8px;
 ```
+
+أمثلة:
+
+| المطلوب | مثال |
+|---------|------|
+| أخضر أكثر لليسار | `--hero-spark-offset-x: -14px;` |
+| أخضر أكثر للأعلى | `--hero-spark-offset-y: -12px;` |
+| أزرق أكثر لليسار | `--hero-cyclone-offset-x: -16px;` |
+| أزرق أكثر للأسفل | `--hero-cyclone-offset-y: 12px;` |
+
+بعد التعديل: احفظ → `git add` → `git commit` → `git push`.
 
 ## استبدال الصور
 
-ضع ملفات جديدة (خلفية شفافة PNG) في:
-
-- `public/decor/green-spark.png`
-- `public/decor/cyclone.png`
-
-ثم `git add` → `commit` → `push`.
+`public/decor/green-spark.png` و `public/decor/cyclone.png`
