@@ -8,7 +8,7 @@
   --hero-spark-size: 54px;
   --hero-cyclone-size: 58px;
   /* التحريك: سالب = يسار/أعلى — موجب = يمين/أسفل */
-  --hero-spark-offset-x: -8px;
+  --hero-spark-offset-x: -10px;
   --hero-spark-offset-y: -6px;
   --hero-cyclone-offset-x: -42px;
   --hero-cyclone-offset-y: 8px;
