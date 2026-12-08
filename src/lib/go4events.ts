@@ -1,12 +1,11 @@
 const DEFAULT_PROJECT_ID = "bachataalist-x7jsy8";
 
-const EVENT_TIMEZONE =
-  process.env.EVENT_TIMEZONE?.trim() || "Europe/Vienna";
-
 type FirestoreValue = {
   stringValue?: string;
   timestampValue?: string;
   doubleValue?: number;
+  booleanValue?: boolean;
+  mapValue?: { fields?: Record<string, FirestoreValue> };
 };
 
 function fieldString(fields: Record<string, FirestoreValue>, key: string): string {
@@ -17,14 +16,30 @@ function fieldString(fields: Record<string, FirestoreValue>, key: string): strin
   return "";
 }
 
-/** Supports go4events.now links and the app path eventDetalis */
+function fieldTimestamp(fields: Record<string, FirestoreValue>, key: string): Date | null {
+  const iso = fieldString(fields, key);
+  if (!iso) return null;
+  const d = new Date(iso);
+  return Number.isNaN(d.getTime()) ? null : d;
+}
+
+function parseRepetition(
+  fields: Record<string, FirestoreValue>
+): import("@/lib/go4DisplayDate").RepetitionInfo | null {
+  const rep = fields.repetition?.mapValue?.fields;
+  if (!rep) return null;
+  const frequency = fieldString(rep, "frequency");
+  const end = fieldTimestamp(rep, "endDate");
+  if (!frequency || frequency === "none" || !end) return null;
+  return { frequency, endDate: end };
+}
+
 export function extractGo4EventId(url: string): string | null {
   const trimmed = url.trim();
   let match = trimmed.match(/eventDetalis\/([^/?#]+)/i);
   if (match) return match[1];
   match = trimmed.match(/eventDetails\/([^/?#]+)/i);
-  if (match) return match[1];
-  return null;
+  return match ? match[1] : null;
 }
 
 export type Go4EventData = {
@@ -41,47 +56,6 @@ export type Go4EventData = {
   price: string;
   descriptionShort: string;
 };
-
-function parseIsoDate(iso: string): Date | null {
-  if (!iso) return null;
-  const d = new Date(iso);
-  if (Number.isNaN(d.getTime())) return null;
-  return d;
-}
-
-/** Same as Go4Events event details: en-GB DD/MM/YYYY */
-function formatDisplayDate(iso: string, locale: string): string {
-  const d = parseIsoDate(iso);
-  if (!d) return iso;
-  return new Intl.DateTimeFormat(locale, {
-    timeZone: EVENT_TIMEZONE,
-    day: "2-digit",
-    month: "2-digit",
-    year: "numeric",
-  }).format(d);
-}
-
-/** Same options as Go4Events formatTimeOnly (en-GB) */
-function formatTime(iso: string): string {
-  const d = parseIsoDate(iso);
-  if (!d) return "";
-  return new Intl.DateTimeFormat("en-GB", {
-    timeZone: EVENT_TIMEZONE,
-    hour: "2-digit",
-    minute: "2-digit",
-  }).format(d);
-}
-
-function sortDateFromIso(iso: string): string {
-  const d = parseIsoDate(iso);
-  if (!d) return "";
-  return new Intl.DateTimeFormat("en-CA", {
-    timeZone: EVENT_TIMEZONE,
-    year: "numeric",
-    month: "2-digit",
-    day: "2-digit",
-  }).format(d);
-}
 
 function formatPrice(raw: string, currency: string): string {
   const t = raw.trim();
@@ -106,28 +80,49 @@ export async function fetchGo4EventByUrl(go4Url: string): Promise<Go4EventData |
     const doc = await res.json();
     const fields = (doc.fields || {}) as Record<string, FirestoreValue>;
 
+    const {
+      resolveDisplayStartEnd,
+      formatDateOnly,
+      formatTimeOnly,
+      sortDateFromDisplayStart,
+    } = await import("@/lib/go4DisplayDate");
+
     const title = fieldString(fields, "title") || "Event on Go4Events";
     const image = fieldString(fields, "eventPhoto");
     const city = fieldString(fields, "city");
     const address = fieldString(fields, "location") || city;
     const description = fieldString(fields, "description");
-    const startIso = fieldString(fields, "date");
-    const endIso = fieldString(fields, "closeDate");
+    const startStored = fieldTimestamp(fields, "date");
+    const closeStored = fieldTimestamp(fields, "closeDate");
+    const repetition = parseRepetition(fields);
     const price = formatPrice(
       fieldString(fields, "event"),
       fieldString(fields, "currency")
     );
+
+    if (!startStored) return null;
+
+    const { start, end } = resolveDisplayStartEnd(
+      startStored,
+      closeStored,
+      repetition
+    );
+
+    const dateStart = formatDateOnly(start);
+    const dateEnd = end ? formatDateOnly(end) : dateStart;
+    const timeStart = formatTimeOnly(start);
+    const timeEnd = end ? formatTimeOnly(end) : "";
 
     return {
       id: eventId,
       title,
       city,
       address,
-      dateStart: formatDisplayDate(startIso, "en-GB"),
-      dateEnd: formatDisplayDate(endIso || startIso, "en-GB"),
-      timeStart: formatTime(startIso),
-      timeEnd: formatTime(endIso),
-      sortDate: sortDateFromIso(startIso) || "9999-12-31",
+      dateStart,
+      dateEnd,
+      timeStart,
+      timeEnd,
+      sortDate: sortDateFromDisplayStart(start) || "9999-12-31",
       image,
       price,
       descriptionShort: description.slice(0, 220),
