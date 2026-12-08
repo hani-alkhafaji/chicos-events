@@ -3,6 +3,10 @@
   max-width: 520px;
   margin: 0 auto;
   overflow: visible;
+
+  /* ← غيّر هذين الرقمين لتكبير/تصغير الإيموجيين في الأعلى */
+  --hero-spark-size: 54px;
+  --hero-cyclone-size: 58px;
 }
 
 .titleRow {
@@ -24,6 +28,8 @@
 }
 
 .titleSpark {
+  width: var(--hero-spark-size);
+  height: var(--hero-spark-size);
   flex-shrink: 0;
   margin-top: 0.15rem;
   margin-right: 0.1rem;
@@ -53,6 +59,8 @@
 }
 
 .cyclone {
+  width: var(--hero-cyclone-size);
+  height: var(--hero-cyclone-size);
   flex-shrink: 0;
   display: block;
 }

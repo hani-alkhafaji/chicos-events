@@ -13,7 +13,7 @@ export function HeroSection() {
     <section className={styles.hero}>
       <div className={styles.titleRow}>
         <h1 className={styles.title}>{site.brandName}</h1>
-        <EmojiGreenSpark size={54} className={styles.titleSpark} />
+        <EmojiGreenSpark className={styles.titleSpark} />
       </div>
       <p className={styles.intro}>{site.intro[locale]}</p>
       <div className={styles.decorRow}>
@@ -26,7 +26,7 @@ export function HeroSection() {
             strokeLinecap="round"
           />
         </svg>
-        <EmojiCyclone size={58} className={styles.cyclone} />
+        <EmojiCyclone className={styles.cyclone} />
       </div>
     </section>
   );

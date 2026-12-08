@@ -1,38 +1,35 @@
 import styles from "./PhoneEmojis.module.css";
 
-type Props = { size?: number; className?: string };
+type Props = { className?: string };
 
-/** Cropped from your phone screenshot — matches keyboard 🌀 and ✳️ */
-export function PhotoKeyboardEmoji({
-  which,
-  size = 58,
-  className,
-}: Props & { which: "cyclone" | "spark" }) {
+/** Green ✳️ next to the title — size: --hero-spark-size in HeroSection.module.css */
+export function EmojiGreenSpark({ className }: Props) {
   return (
-    <span
-      className={`${styles.frame} ${className ?? ""}`}
-      style={{ width: size, height: size }}
-      aria-hidden
-    >
+    <span className={`${styles.wrap} ${className ?? ""}`} aria-hidden>
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
-        src="/decor/keyboard-emojis-source.png"
+        src="/decor/green-spark.png"
         alt=""
-        className={styles.sprite}
-        style={{
-          width: size * 2,
-          height: size,
-          marginLeft: which === "spark" ? -size : 0,
-        }}
+        className={styles.img}
+        width={54}
+        height={54}
       />
     </span>
   );
 }
 
-export function EmojiCyclone(props: Props) {
-  return <PhotoKeyboardEmoji which="cyclone" {...props} />;
-}
-
-export function EmojiGreenSpark(props: Props) {
-  return <PhotoKeyboardEmoji which="spark" {...props} />;
+/** Blue 🌀 under the intro (right) — size: --hero-cyclone-size in HeroSection.module.css */
+export function EmojiCyclone({ className }: Props) {
+  return (
+    <span className={`${styles.wrap} ${className ?? ""}`} aria-hidden>
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        src="/decor/cyclone.png"
+        alt=""
+        className={styles.img}
+        width={58}
+        height={58}
+      />
+    </span>
+  );
 }
