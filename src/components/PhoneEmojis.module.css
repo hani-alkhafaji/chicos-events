@@ -1,0 +1,14 @@
+.frame {
+  overflow: hidden;
+  display: inline-block;
+  flex-shrink: 0;
+  background: #f3e9dc;
+  line-height: 0;
+}
+
+.sprite {
+  display: block;
+  max-width: none;
+  object-fit: cover;
+  mix-blend-mode: lighten;
+}

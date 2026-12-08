@@ -1,9 +1,21 @@
 "use client";
 
+import type { ReactNode } from "react";
 import type { ChicosEvent } from "@/lib/events";
 import { eventDescription, eventTitle, getSiteConfig } from "@/lib/events";
 import { useLanguage } from "./LanguageContext";
 import styles from "./EventCard.module.css";
+
+function MetaLine({ icon, children }: { icon: string; children: ReactNode }) {
+  return (
+    <p className={styles.metaLine}>
+      <span className={styles.metaIcon} aria-hidden>
+        {icon}
+      </span>
+      <span className={styles.metaText}>{children}</span>
+    </p>
+  );
+}
 
 export function EventCard({ event }: { event: ChicosEvent }) {
   const { locale } = useLanguage();
@@ -14,19 +26,21 @@ export function EventCard({ event }: { event: ChicosEvent }) {
 
   const title = eventTitle(event, locale);
   const desc = eventDescription(event, locale);
-  const dateLine = event.dateEnd && event.dateEnd !== event.dateStart
-    ? `${event.dateStart} – ${event.dateEnd}`
-    : event.dateStart;
+  const dateLine =
+    event.dateEnd && event.dateEnd !== event.dateStart
+      ? `${event.dateStart} – ${event.dateEnd}`
+      : event.dateStart;
   const timeLine =
     event.timeStart && event.timeEnd
-      ? `${event.timeStart}–${event.timeEnd}`
+      ? `${event.timeStart} – ${event.timeEnd}`
       : event.timeStart || event.timeEnd;
+  const locationLine = event.address || event.city;
 
   const infoClass = `${styles.infoBlock} ${externalUrl ? styles.clickable : ""}`;
   const InfoWrap = externalUrl ? "a" : "div";
   const infoProps = externalUrl
     ? { href: externalUrl, target: "_blank", rel: "noopener noreferrer" }
-  : {};
+    : {};
 
   return (
     <article className={styles.card}>
@@ -51,16 +65,10 @@ export function EventCard({ event }: { event: ChicosEvent }) {
         <h2 className={styles.eventTitle}>{title}</h2>
         <div className={styles.metaGrid}>
           <div className={styles.metaCol}>
-            {dateLine ? <p className={styles.metaLine}>📅 {dateLine}</p> : null}
-            {timeLine ? <p className={styles.metaLine}>⏰ {timeLine}</p> : null}
-            {event.address || event.city ? (
-              <p className={styles.metaLine}>
-                📍 {event.address || event.city}
-              </p>
-            ) : null}
-            {event.price ? (
-              <p className={styles.metaLine}>💶 {event.price}</p>
-            ) : null}
+            {dateLine ? <MetaLine icon="📅">{dateLine}</MetaLine> : null}
+            {timeLine ? <MetaLine icon="⏰">{timeLine}</MetaLine> : null}
+            {locationLine ? <MetaLine icon="📍">{locationLine}</MetaLine> : null}
+            {event.price ? <MetaLine icon="💶">{event.price}</MetaLine> : null}
           </div>
           {desc ? <p className={styles.desc}>{desc}</p> : null}
         </div>
@@ -76,7 +84,9 @@ export function EventCard({ event }: { event: ChicosEvent }) {
           {site.bookTicket[locale]}
         </a>
       ) : (
-        <p className={styles.noBook}>{locale === "de" ? "Kein Buchungslink" : "No booking link"}</p>
+        <p className={styles.noBook}>
+          {locale === "de" ? "Kein Buchungslink" : "No booking link"}
+        </p>
       )}
     </article>
   );

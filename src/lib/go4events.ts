@@ -49,16 +49,24 @@ function parseIsoDate(iso: string): Date | null {
   return d;
 }
 
+/** One line, like the app mockup: Saturday, 19.12.2026 */
 function formatDisplayDate(iso: string, locale: string): string {
   const d = parseIsoDate(iso);
   if (!d) return iso;
-  return new Intl.DateTimeFormat(locale, {
+  const weekday = new Intl.DateTimeFormat(locale, {
     timeZone: EVENT_TIMEZONE,
     weekday: "long",
+  }).format(d);
+  const parts = new Intl.DateTimeFormat(locale, {
+    timeZone: EVENT_TIMEZONE,
     day: "2-digit",
     month: "2-digit",
     year: "numeric",
-  }).format(d);
+  }).formatToParts(d);
+  const day = parts.find((p) => p.type === "day")?.value ?? "";
+  const month = parts.find((p) => p.type === "month")?.value ?? "";
+  const year = parts.find((p) => p.type === "year")?.value ?? "";
+  return `${weekday}, ${day}.${month}.${year}`;
 }
 
 function formatTime(iso: string): string {
