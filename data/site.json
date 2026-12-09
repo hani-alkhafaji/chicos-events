@@ -9,9 +9,30 @@
     "de": "Ticket jetzt buchen"
   },
   "menu": {
-    "en": { "events": "All events", "contact": "Contact" },
-    "de": { "events": "Alle Events", "contact": "Kontakt" }
+    "en": {
+      "events": "All events",
+      "about": "About us",
+      "whatsapp": "Join our WhatsApp group",
+      "contact": "Contact"
+    },
+    "de": {
+      "events": "Alle Events",
+      "about": "Über uns",
+      "whatsapp": "WhatsApp-Gruppe beitreten",
+      "contact": "Kontakt"
+    }
   },
+  "aboutUs": {
+    "en": {
+      "title": "Our story",
+      "body": "We are Chicos — a group in Vienna that creates varied events to strengthen social life in the city and make real connections beyond social media and fast-paced neighbourhoods. We organise meetups, dance, swimming, weekly gatherings, and more — so people in Vienna can meet in person and feel part of something real."
+    },
+    "de": {
+      "title": "Unsere Geschichte",
+      "body": "Wir sind Chicos — eine Gruppe in Wien, die vielfältige Events organisiert, um das soziale Leben in der Stadt zu stärken und echte Kontakte jenseits von Social Media und hektischen Kiezen zu schaffen. Wir planen Meetups, Tanzen, Schwimmen, wöchentliche Treffen und mehr — damit Menschen in Wien sich persönlich kennenlernen und Gemeinschaft erleben."
+    }
+  },
+  "whatsappGroupUrl": "https://chat.whatsapp.com/BXqFA00BdSvBuO0JUxlq5g",
   "contactEmail": "hello@chicosevents.at",
   "contactInstagram": ""
 }

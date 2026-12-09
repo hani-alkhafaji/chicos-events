@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useState } from "react";
 import { useLanguage } from "./LanguageContext";
 import { getSiteConfig } from "@/lib/events";
@@ -53,9 +54,23 @@ export function ChicosHeader() {
           >
             ×
           </button>
-          <a href="#events" className={styles.menuLink} onClick={() => setMenuOpen(false)}>
+          <Link href="/#events" className={styles.menuLink} onClick={() => setMenuOpen(false)}>
             {site.menu[locale].events}
-          </a>
+          </Link>
+          <Link href="/about" className={styles.menuLink} onClick={() => setMenuOpen(false)}>
+            {site.menu[locale].about}
+          </Link>
+          {site.whatsappGroupUrl ? (
+            <a
+              href={site.whatsappGroupUrl}
+              className={styles.menuLink}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => setMenuOpen(false)}
+            >
+              {site.menu[locale].whatsapp}
+            </a>
+          ) : null}
           <a
             href={`mailto:${site.contactEmail}`}
             className={styles.menuLink}
