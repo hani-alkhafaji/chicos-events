@@ -72,8 +72,10 @@ export function ChicosHeader() {
             </a>
           ) : null}
           <a
-            href={`mailto:${site.contactEmail}`}
+            href={site.contactInstagram || `mailto:${site.contactEmail}`}
             className={styles.menuLink}
+            target="_blank"
+            rel="noopener noreferrer"
             onClick={() => setMenuOpen(false)}
           >
             {site.menu[locale].contact}
