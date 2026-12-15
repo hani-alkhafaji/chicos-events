@@ -3,6 +3,7 @@
 import type { ReactNode } from "react";
 import type { ChicosEvent } from "@/lib/events";
 import { eventDescription, eventTitle, getSiteConfig } from "@/lib/events";
+import { extractLumaEventId } from "@/lib/luma";
 import { useLanguage } from "./LanguageContext";
 import styles from "./EventCard.module.css";
 
@@ -23,6 +24,7 @@ export function EventCard({ event }: { event: ChicosEvent }) {
   const imageSrc = event.image || "/events/placeholder.svg";
   const externalUrl = event.go4eventsUrl?.trim();
   const bookingUrl = event.bookingUrl?.trim();
+  const lumaEventId = bookingUrl ? extractLumaEventId(bookingUrl) : null;
 
   const title = eventTitle(event, locale);
   const desc = eventDescription(event, locale);
@@ -78,8 +80,12 @@ export function EventCard({ event }: { event: ChicosEvent }) {
         <a
           href={bookingUrl}
           className={styles.bookBtn}
-          target="_blank"
-          rel="noopener noreferrer"
+          {...(lumaEventId
+            ? {
+                "data-luma-action": "checkout",
+                "data-luma-event-id": lumaEventId,
+              }
+            : { target: "_blank", rel: "noopener noreferrer" })}
         >
           {site.bookTicket[locale]}
         </a>
