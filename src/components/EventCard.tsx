@@ -4,6 +4,7 @@ import type { ReactNode } from "react";
 import type { ChicosEvent } from "@/lib/events";
 import { eventDescription, eventTitle, getSiteConfig } from "@/lib/events";
 import { extractLumaEventId } from "@/lib/luma";
+import { JoinBar } from "./JoinBar";
 import { useLanguage } from "./LanguageContext";
 import styles from "./EventCard.module.css";
 
@@ -75,6 +76,8 @@ export function EventCard({ event }: { event: ChicosEvent }) {
           {desc ? <p className={styles.desc}>{desc}</p> : null}
         </div>
       </InfoWrap>
+
+      <JoinBar event={event} />
 
       {bookingUrl ? (
         <a

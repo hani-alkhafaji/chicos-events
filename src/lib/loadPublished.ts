@@ -96,7 +96,19 @@ function normalizeEvent(raw: Record<string, unknown>): ChicosEvent | null {
       String(raw.descriptionDe ?? "").trim(),
     bookingUrl,
     go4eventsUrl,
+    joiningBase: parseCount(
+      pickField(raw, ["joiningbase", "peoplejoining", "joining", "joincount"])
+    ),
+    joinClicks: parseCount(
+      pickField(raw, ["joinclicks", "newjoins", "joins", "clicks"])
+    ),
   };
+}
+
+function parseCount(raw: string): number {
+  const n = Number(String(raw ?? "").replace(/[^\d.-]/g, ""));
+  if (!Number.isFinite(n)) return 0;
+  return Math.max(0, Math.floor(n));
 }
 
 async function enrichFromGo4(ev: ChicosEvent): Promise<ChicosEvent> {
@@ -131,6 +143,8 @@ async function enrichFromGo4(ev: ChicosEvent): Promise<ChicosEvent> {
     descriptionShort: ev.descriptionShort || fromGo4.descriptionShort,
     bookingUrl: ev.bookingUrl,
     go4eventsUrl: ev.go4eventsUrl,
+    joiningBase: ev.joiningBase,
+    joinClicks: ev.joinClicks,
   };
 }
 

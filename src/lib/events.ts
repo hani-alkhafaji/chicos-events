@@ -20,6 +20,10 @@ export type ChicosEvent = {
   descriptionDe?: string;
   go4eventsUrl?: string;
   bookingUrl?: string;
+  /** Starting join count you set in Google Sheet (e.g. 314). */
+  joiningBase: number;
+  /** How many visitors clicked I'm Joining (written back to the sheet). */
+  joinClicks: number;
 };
 
 export function getSiteConfig() {

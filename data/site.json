@@ -8,6 +8,18 @@
     "en": "Book ticket now",
     "de": "Ticket jetzt buchen"
   },
+  "joinBar": {
+    "en": {
+      "people": "people are Joining",
+      "button": "I'm Joining",
+      "joined": "Joined"
+    },
+    "de": {
+      "people": "Personen kommen",
+      "button": "Ich komme",
+      "joined": "Dabei"
+    }
+  },
   "menu": {
     "en": {
       "events": "🎫 All events",

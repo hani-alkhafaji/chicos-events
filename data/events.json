@@ -15,6 +15,8 @@
     "descriptionShort": "Join us for a painting event — meet new people, have a drink and enjoy the atmosphere.",
     "descriptionDe": "Komm zum Mal-Event — lerne neue Leute kennen, genieße einen Drink und die Atmosphäre.",
     "go4eventsUrl": "",
-    "bookingUrl": "https://example.com/book"
+    "bookingUrl": "https://example.com/book",
+    "joiningBase": 314,
+    "joinClicks": 0
   }
 ]

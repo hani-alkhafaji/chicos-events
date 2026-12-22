@@ -18,6 +18,11 @@
 | H | `image` | اختياري | رابط صورة كامل أو `/events/photo.jpg` بعد الرفع على Git |
 | I | `price` | اختياري | مثل `€10` (أو يُجلب من Go4) |
 | J | `address` | اختياري | العنوان |
+| K | `joiningBase` | نعم لعداد الانضمام | الرقم الذي تضعه أنت، مثل `314` |
+| L | `joinClicks` | تلقائي | اتركه فارغاً أو `0`. الموقع يزيده: 1 ثم 2 ثم 3… |
+
+**الرقم الظاهر على الكارت** = `joiningBase` + `joinClicks`  
+مثال: وضعت `314`، أول شخص يضغط I'm Joining → يظهر `315` ويصبح `joinClicks = 1`.
 
 **صف مثال:**
 
@@ -38,6 +43,10 @@ https://go4events.at/eventDetalis/xxxx | https://tickets.example.com | 2026-12-1
    - Who has access: **Anyone**
 5. انسخ الرابط الذي ينتهي بـ `/exec` (ليس `/dev`)
 6. اختبر في المتصفح: `YOUR_URL?action=events` — يجب أن ترى JSON فيه `"ok":true`
+
+**مهم بعد إضافة عداد I'm Joining:** الصق كود `Code.gs` الجديد ثم  
+**Deploy → Manage deployments → القلم → Version: New version → Deploy**  
+بدون New version لن يُحفظ عدد النقرات في الشيت.
 
 ---
 
