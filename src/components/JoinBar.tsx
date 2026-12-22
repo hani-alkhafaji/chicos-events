@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
+import { createPortal } from "react-dom";
 import type { ChicosEvent } from "@/lib/events";
 import { getSiteConfig } from "@/lib/events";
 import { useLanguage } from "./LanguageContext";
@@ -19,19 +20,29 @@ export function JoinBar({ event }: { event: ChicosEvent }) {
   const [joined, setJoined] = useState(false);
   const [burst, setBurst] = useState(false);
   const [busy, setBusy] = useState(false);
+  const [mounted, setMounted] = useState(false);
 
   const displayed = (event.joiningBase || 0) + clicks;
 
   const particles = useMemo(
     () =>
-      Array.from({ length: 14 }, (_, i) => ({
+      Array.from({ length: 42 }, (_, i) => ({
         id: i,
-        left: 8 + ((i * 17) % 84),
-        delay: (i % 7) * 0.03,
-        color: ["#fff", "#ffe08a", "#ff6b8a", "#7dd3fc", "#86efac"][i % 5],
+        left: 2 + ((i * 23) % 96),
+        delay: (i % 12) * 0.08,
+        duration: 2.1 + (i % 5) * 0.18,
+        size: 7 + (i % 4) * 2,
+        drift: (i % 2 === 0 ? 1 : -1) * (12 + (i % 7) * 4),
+        color: ["#fff", "#ffe08a", "#ff6b8a", "#7dd3fc", "#86efac", "#f9a8d4"][
+          i % 6
+        ],
       })),
     []
   );
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
 
   useEffect(() => {
     try {
@@ -49,7 +60,7 @@ export function JoinBar({ event }: { event: ChicosEvent }) {
     setJoined(true);
     setClicks((n) => n + 1);
     setBurst(true);
-    window.setTimeout(() => setBurst(false), 900);
+    window.setTimeout(() => setBurst(false), 2800);
     try {
       localStorage.setItem(storageKey(event), "1");
     } catch {
@@ -79,6 +90,30 @@ export function JoinBar({ event }: { event: ChicosEvent }) {
     }
   }
 
+  const celebration =
+    mounted && burst
+      ? createPortal(
+          <span className={styles.burst} aria-hidden>
+            {particles.map((p) => (
+              <span
+                key={p.id}
+                className={styles.spark}
+                style={{
+                  left: `${p.left}%`,
+                  width: p.size,
+                  height: p.size,
+                  animationDelay: `${p.delay}s`,
+                  animationDuration: `${p.duration}s`,
+                  background: p.color,
+                  ["--drift" as string]: `${p.drift}px`,
+                }}
+              />
+            ))}
+          </span>,
+          document.body
+        )
+      : null;
+
   return (
     <div className={styles.bar}>
       <p className={styles.people}>{copy.people}</p>
@@ -94,21 +129,7 @@ export function JoinBar({ event }: { event: ChicosEvent }) {
       >
         {joined ? copy.joined : copy.button}
       </button>
-      {burst ? (
-        <span className={styles.burst} aria-hidden>
-          {particles.map((p) => (
-            <span
-              key={p.id}
-              className={styles.spark}
-              style={{
-                left: `${p.left}%`,
-                animationDelay: `${p.delay}s`,
-                background: p.color,
-              }}
-            />
-          ))}
-        </span>
-      ) : null}
+      {celebration}
     </div>
   );
 }

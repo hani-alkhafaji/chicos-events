@@ -7,7 +7,7 @@
   padding: 0.55rem 0.7rem;
   background: #2f6fed;
   color: #fff;
-  overflow: hidden;
+  overflow: visible;
 }
 
 .people {
@@ -27,10 +27,12 @@
   font-weight: 800;
   letter-spacing: 0.01em;
   line-height: 1;
+  color: #fff;
+  transform-origin: center center;
 }
 
 .countPop {
-  animation: countPop 0.45s ease;
+  animation: countPop 1.05s ease;
 }
 
 .joinBtn {
@@ -53,44 +55,53 @@
 
 .joinBtnActive,
 .joinBtn:disabled {
-  background: #e11d2e;
+  background: #22c55e;
   cursor: default;
 }
 
 .burst {
   pointer-events: none;
-  position: absolute;
+  position: fixed;
   inset: 0;
+  z-index: 9999;
+  overflow: hidden;
 }
 
 .spark {
   position: absolute;
-  bottom: 8px;
-  width: 7px;
-  height: 7px;
+  top: -16px;
   border-radius: 50%;
-  animation: sparkFly 0.85s ease-out forwards;
+  animation-name: sparkFall;
+  animation-timing-function: ease-in;
+  animation-fill-mode: forwards;
 }
 
 @keyframes countPop {
   0% {
     transform: scale(1);
+    color: #fff;
   }
-  40% {
-    transform: scale(1.22);
+  35% {
+    transform: scale(1.38);
+    color: #e11d2e;
+  }
+  70% {
+    transform: scale(1.12);
+    color: #e11d2e;
   }
   100% {
     transform: scale(1);
+    color: #fff;
   }
 }
 
-@keyframes sparkFly {
+@keyframes sparkFall {
   0% {
-    transform: translateY(0) scale(1);
+    transform: translate3d(0, 0, 0) scale(1);
     opacity: 1;
   }
   100% {
-    transform: translateY(-28px) scale(0.3);
+    transform: translate3d(var(--drift, 16px), 110vh, 0) scale(0.55);
     opacity: 0;
   }
 }
