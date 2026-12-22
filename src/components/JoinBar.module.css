@@ -5,7 +5,7 @@
   justify-content: space-between;
   gap: 0.45rem;
   padding: 0.55rem 0.7rem;
-  background: #2f6fed;
+  background: #800e37;
   color: #fff;
   overflow: visible;
 }
@@ -41,7 +41,7 @@
   border: none;
   border-radius: 999px;
   padding: 8px;
-  background: #8b1e3f;
+  background: #2f6fed;
   color: #fff;
   font-size: 0.72rem;
   font-weight: 800;
@@ -55,7 +55,7 @@
 
 .joinBtnActive,
 .joinBtn:disabled {
-  background: #22c55e;
+  background: #2f6fed;
   cursor: default;
 }
 
