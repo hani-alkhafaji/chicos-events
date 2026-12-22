@@ -35,9 +35,10 @@
 
 .joinBtn {
   flex: 0 0 auto;
+  width: 30%;
   border: none;
   border-radius: 999px;
-  padding: 0.38rem 0.7rem;
+  padding: 8px;
   background: #8b1e3f;
   color: #fff;
   font-size: 0.72rem;
