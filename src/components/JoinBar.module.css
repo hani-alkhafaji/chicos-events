@@ -37,7 +37,7 @@
 
 .countPop {
   /* مدة الانتفاخ كاملة — زِد الرقم لإطالة الحركة */
-  animation: countPop 1.55s ease;
+  animation: countPop 2.10s ease;
 }
 
 .joinBtn {
@@ -88,7 +88,7 @@
   }
   28% {
     /* حجم الانتفاخ: زِد 2.15 ليصبح الرقم أكبر */
-    transform: scale(3.75);
+    transform: scale(3.85);
     color: #e11d2e;
   }
   85% {
