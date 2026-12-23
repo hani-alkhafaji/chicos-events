@@ -37,7 +37,7 @@
 
 .countPop {
   /* مدة الانتفاخ كاملة — زِد الرقم لإطالة الحركة */
-  animation: countPop 2.20s ease;
+  animation: countPop 2.50s ease;
 }
 
 .joinBtn {
