@@ -1,11 +1,11 @@
 .bar {
   position: relative;
   display: grid;
-  grid-template-columns: minmax(10.2rem, 1fr) auto minmax(5.6rem, 34%);
+  grid-template-columns: minmax(0, 1fr) auto auto;
   align-items: center;
-  column-gap: 0.22rem;
+  column-gap: 0.32rem;
   /* قلّل الرقم الأول لسحب الماروني من الأعلى والأسفل */
-  padding: 0.22rem 0.55rem;
+  padding: 0.28rem 0.5rem;
   background: #800e37;
   color: #fff;
   overflow: visible;
@@ -16,9 +16,9 @@
   min-width: 0;
   max-width: 100%;
   overflow: hidden;
-  font-size: clamp(0.84rem, 3.85vw, 1.08rem);
+  font-size: 1.12rem;
   font-weight: 1000;
-  line-height: 1.15;
+  line-height: 1.1;
   white-space: nowrap;
 }
 
@@ -27,13 +27,13 @@
   justify-self: start;
   position: relative;
   z-index: 6;
-  font-size: 1.35rem;
+  font-size: 1.28rem;
   font-weight: 800;
   letter-spacing: 0.01em;
   line-height: 1;
   color: #fff;
   white-space: nowrap;
-  transform: translateX(-3px);
+  transform: translateX(-2px);
   transform-origin: center center;
 }
 
@@ -43,14 +43,15 @@
 }
 
 .joinBtn {
-  width: 100%;
-  min-width: 0;
+  width: auto;
+  min-width: 6.5rem;
+  justify-self: end;
   border: none;
   border-radius: 999px;
-  padding: 14px 0.35rem;
+  padding: 0.72rem 0.8rem;
   background: #2f6fed;
   color: #fff;
-  font-size: 0.6875rem;
+  font-size: clamp(0.78rem, 3.5vw, 0.9rem);
   font-weight: 800;
   cursor: pointer;
   white-space: nowrap;
@@ -85,21 +86,21 @@
 
 @keyframes countPop {
   0% {
-    transform: translateX(-3px) scale(1);
+    transform: translateX(-2px) scale(1);
     color: #fff;
   }
   28% {
     /* حجم الانتفاخ: زِد 2.15 ليصبح الرقم أكبر */
-    transform: translateX(-3px) scale(5.85);
+    transform: translateX(-2px) scale(5.85);
     color: #e11d2e;
   }
   85% {
     /* يبقى أحمر ومنتفخاً قليلاً لمدة أطول */
-    transform: translateX(-3px) scale(2.15);
+    transform: translateX(-2px) scale(2.15);
     color: #e11d2e;
   }
   100% {
-    transform: translateX(-3px) scale(1);
+    transform: translateX(-2px) scale(1);
     color: #fff;
   }
 }
