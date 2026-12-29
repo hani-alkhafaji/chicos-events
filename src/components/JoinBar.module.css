@@ -1,7 +1,7 @@
 .bar {
   position: relative;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto minmax(5.4rem, 30%);
+  grid-template-columns: minmax(0, 1fr) auto minmax(5.4rem, 40%);
   align-items: center;
   column-gap: 0.35rem;
   padding: 0.55rem 0.65rem;
