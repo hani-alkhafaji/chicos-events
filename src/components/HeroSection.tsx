@@ -26,6 +26,53 @@ export function HeroSection() {
             strokeLinecap="round"
           />
         </svg>
+        <div className={styles.seaLane} aria-hidden>
+          <svg className={styles.seaWave} viewBox="0 0 180 36" preserveAspectRatio="none">
+            <path
+              d="M4 24 C 28 8, 52 34, 78 16 S 128 30, 176 12"
+              fill="none"
+              stroke="#2f7de1"
+              strokeWidth="4"
+              strokeLinecap="round"
+            />
+          </svg>
+          <svg className={styles.boat} viewBox="0 0 48 44">
+            <path
+              d="M23.5 5.5 V30"
+              stroke="#6b4226"
+              strokeWidth="2.1"
+              strokeLinecap="round"
+            />
+            <path d="M24.6 8.2 L24.6 28.2 L39.2 25.6 Z" fill="#fff8ee" />
+            <path
+              d="M24.6 8.2 L24.6 28.2 L39.2 25.6 Z"
+              fill="none"
+              stroke="#2f6fed"
+              strokeWidth="1.15"
+              strokeLinejoin="round"
+            />
+            <path d="M22.2 10.4 L22.2 28.2 L9.4 26.2 Z" fill="#f0b429" />
+            <path
+              d="M22.2 10.4 L22.2 28.2 L9.4 26.2 Z"
+              fill="none"
+              stroke="#d97706"
+              strokeWidth="1"
+              strokeLinejoin="round"
+            />
+            <path d="M23.5 5.5 L30.2 8.1 L23.5 10.6 Z" fill="#e23d4a" />
+            <path
+              d="M5.5 30.2 H42.5 L37.2 38.4 H10.8 Z"
+              fill="#e07a3d"
+            />
+            <path
+              d="M8.2 33.2 H39.6"
+              stroke="#fff4e8"
+              strokeWidth="1.3"
+              strokeLinecap="round"
+              opacity="0.85"
+            />
+          </svg>
+        </div>
         <EmojiCyclone className={styles.cyclone} />
       </div>
     </section>
