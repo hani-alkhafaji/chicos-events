@@ -68,7 +68,7 @@
   position: relative;
   flex: 1;
   min-width: 0;
-  height: 52px;
+  height: 62px;
   margin: 0 0.35rem 0 0.2rem;
   /* يبعد السفينة عن الدائرة الزرقاء المتحركة لليسار */
   margin-right: 3.7rem;
@@ -87,14 +87,25 @@
 
 .boat {
   position: absolute;
-  bottom: 16px;
+  bottom: 18px;
   left: 0;
   /* حجم السفينة */
-  width: 34px;
-  height: 32px;
+  width: 44px;
+  height: 40px;
   overflow: visible;
   /* مدة الرحلة ذهاباً وإياباً — زِد الرقم لتبطيء الحركة */
   animation: sailBoat 11s ease-in-out infinite;
+}
+
+.sun {
+  position: absolute;
+  right: -4px;
+  /* مرتفعة قليلاً فوق نهاية الخط الأزرق */
+  bottom: 20px;
+  width: 22px;
+  height: 22px;
+  overflow: visible;
+  pointer-events: none;
 }
 
 @keyframes sailBoat {
@@ -103,11 +114,11 @@
     transform: translateY(1px) rotate(-4deg) scaleX(1);
   }
   46% {
-    left: calc(100% - 34px);
+    left: calc(100% - 68px);
     transform: translateY(-3px) rotate(3deg) scaleX(1);
   }
   50% {
-    left: calc(100% - 34px);
+    left: calc(100% - 68px);
     transform: translateY(0) rotate(0deg) scaleX(-1);
   }
   96% {
@@ -117,6 +128,54 @@
   100% {
     left: 0;
     transform: translateY(1px) rotate(-4deg) scaleX(1);
+  }
+}
+
+@media (max-width: 430px) {
+  .wave {
+    width: 78px;
+    height: 28px;
+  }
+
+  .seaLane {
+    height: 56px;
+    margin-right: 3.9rem;
+  }
+
+  .boat {
+    width: 38px;
+    height: 34px;
+    bottom: 16px;
+  }
+
+  .sun {
+    width: 18px;
+    height: 18px;
+    bottom: 18px;
+    right: -2px;
+  }
+
+  @keyframes sailBoat {
+    0% {
+      left: 0;
+      transform: translateY(1px) rotate(-4deg) scaleX(1);
+    }
+    46% {
+      left: calc(100% - 58px);
+      transform: translateY(-3px) rotate(3deg) scaleX(1);
+    }
+    50% {
+      left: calc(100% - 58px);
+      transform: translateY(0) rotate(0deg) scaleX(-1);
+    }
+    96% {
+      left: 0;
+      transform: translateY(-2px) rotate(-3deg) scaleX(-1);
+    }
+    100% {
+      left: 0;
+      transform: translateY(1px) rotate(-4deg) scaleX(1);
+    }
   }
 }
 

@@ -72,6 +72,20 @@ export function HeroSection() {
               opacity="0.85"
             />
           </svg>
+          <svg className={styles.sun} viewBox="0 0 32 32">
+            <g stroke="#f0a202" strokeWidth="1.7" strokeLinecap="round">
+              <path d="M16 2.4 V6.2" />
+              <path d="M16 25.8 V29.6" />
+              <path d="M2.4 16 H6.2" />
+              <path d="M25.8 16 H29.6" />
+              <path d="M6.3 6.3 L9 9" />
+              <path d="M23 23 L25.7 25.7" />
+              <path d="M25.7 6.3 L23 9" />
+              <path d="M9 23 L6.3 25.7" />
+            </g>
+            <circle cx="16" cy="16" r="7.1" fill="#f6b423" />
+            <circle cx="16" cy="16" r="4.6" fill="#ffd978" />
+          </svg>
         </div>
         <EmojiCyclone className={styles.cyclone} />
       </div>
