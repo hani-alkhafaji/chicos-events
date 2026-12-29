@@ -16,7 +16,7 @@
   min-width: 0;
   max-width: 100%;
   overflow: hidden;
-  font-size: clamp(1rem, 4.6vw, 1.1825rem);
+  font-size: clamp(1rem, 4.6vw, 1.245rem);
   font-weight: 1000;
   line-height: 1.1;
   white-space: nowrap;
@@ -59,13 +59,13 @@
 
 @media (min-width: 390px) {
   .bar {
-    column-gap: 0.18rem;
-    padding: 0.7175rem 0.5rem;
+    column-gap: 0.14rem;
+    padding: 0.7175rem 0.38rem;
   }
 
   .joinBtn {
-    min-width: 6.55rem;
-    padding: 0.72rem 0.55rem;
+    min-width: 5.7rem;
+    padding: 0.72rem 0.4rem;
   }
 }
 
