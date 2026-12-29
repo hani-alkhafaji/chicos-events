@@ -23,7 +23,7 @@
 
 .count {
   margin: 0;
-  justify-self: end;
+  justify-self: start;
   position: relative;
   z-index: 6;
   font-size: 1.35rem;
