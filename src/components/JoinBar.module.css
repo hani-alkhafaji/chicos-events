@@ -22,7 +22,7 @@
 }
 
 .count {
-  margin: 0;
+  margin: -10px;
   justify-self: start;
   position: relative;
   z-index: 6;
